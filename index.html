@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>満州事変クロニクルRPG</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="stage" aria-label="ゲーム画面">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Historical RPG / 1931-1933</p>
+            <h1>満州事変クロニクル</h1>
+          </div>
+          <div class="stats" aria-label="プレイヤー状態">
+            <span id="chapterBadge">序章</span>
+            <span>資料 <strong id="clueCount">0</strong>/8</span>
+            <span>信頼 <strong id="trustCount">1</strong></span>
+          </div>
+        </div>
+
+        <div class="play-area">
+          <aside class="map-panel" aria-label="移動先">
+            <div class="map-grid" id="mapGrid"></div>
+            <div class="legend">
+              <span><i class="tile-icon player"></i>現在地</span>
+              <span><i class="tile-icon clue"></i>資料</span>
+              <span><i class="tile-icon person"></i>人物</span>
+            </div>
+          </aside>
+
+          <section class="scene-panel" aria-live="polite">
+            <div class="scene-art" id="sceneArt"></div>
+            <div class="scene-copy">
+              <p class="location" id="locationName"></p>
+              <h2 id="sceneTitle"></h2>
+              <p id="sceneText"></p>
+            </div>
+            <div class="actions" id="actions"></div>
+          </section>
+
+          <aside class="journal" aria-label="歴史ノート">
+            <div class="tabs" role="tablist" aria-label="ノート切り替え">
+              <button class="tab active" id="factsTab" type="button">資料</button>
+              <button class="tab" id="peopleTab" type="button">人物</button>
+            </div>
+            <div id="journalContent" class="journal-content"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <p class="eyebrow" id="modalKicker"></p>
+        <h2 id="modalTitle"></h2>
+        <p id="modalBody"></p>
+        <div class="modal-actions" id="modalActions"></div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
